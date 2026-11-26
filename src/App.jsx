@@ -1,5 +1,8 @@
 import "./styles.css";
+import { useState } from "react";
+import "./styles.css";
 
+const [activeContentIndex, setActiveContentIndex] = useState(0);
 const content = [
   [
     "React is extremely popular",
@@ -27,6 +30,8 @@ const content = [
 ];
 
 export default function App() {
+  const [activeContentIndex, setActiveContentIndex] = useState(0);
+
   return (
     <div>
       <header>
@@ -39,14 +44,20 @@ export default function App() {
 
       <div id="tabs">
         <menu>
-          <button>Why React?</button>
-          <button>Core Features</button>
-          <button>Related Resources</button>
+          <button onClick={() => setActiveContentIndex(0)}>
+            Why React?
+          </button>
+          <button onClick={() => setActiveContentIndex(1)}>
+            Core Features
+          </button>
+          <button onClick={() => setActiveContentIndex(2)}>
+            Related Resources
+          </button>
         </menu>
 
         <div id="tab-content">
           <ul>
-            {content[0].map((item) => (
+            {content[activeContentIndex].map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
