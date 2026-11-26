@@ -1,8 +1,6 @@
-import "./styles.css";
 import { useState } from "react";
 import "./styles.css";
 
-const [activeContentIndex, setActiveContentIndex] = useState(0);
 const content = [
   [
     "React is extremely popular",
